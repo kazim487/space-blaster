@@ -1,0 +1,137 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: white
+}
+
+.game-container {
+  position: relative;
+  width: 480px;
+  height: 720px;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 0 60px rgba(120, 80, 255, 0.4);
+  border: 2px solid rgba(255, 255, 255, 0.15);
+}
+
+canvas {
+  display: block;
+  background: linear-gradient(180deg, #0a0620, #150a35);
+}
+
+/* HUD */
+.hud {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  right: 12px;
+  display: flex;
+  justify-content: space-between;
+  z-index: 5;
+}
+
+.hud-box {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+  padding: 6px 14px;
+  color: #fff;
+  text-align: center;
+  min-width: 70px;
+}
+
+.hud-box .label {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.hud-box span:last-child {
+  font-size: 18px;
+  font-weight: bold;
+  color: #9de1ff;
+  text-shadow: 0 0 8px #4dd0ff;
+}
+
+/* Overlays */
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: rgba(5, 1, 15, 0.6);
+  backdrop-filter: blur(6px);
+  z-index: 10;
+  transition: opacity 0.3s ease;
+}
+
+.hidden {
+  display: none;
+}
+
+.glass-panel {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 20px;
+  padding: 40px 30px;
+  text-align: center;
+  color: #fff;
+  width: 320px;
+  box-shadow: 0 0 40px rgba(150, 100, 255, 0.3);
+  animation: floatIn 0.5s ease;
+}
+
+@keyframes floatIn {
+  from { transform: translateY(30px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.glass-panel h1 {
+  font-size: 26px;
+  margin-bottom: 12px;
+  background: linear-gradient(90deg, #9de1ff, #c68bff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.glass-panel p {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.75);
+  margin-bottom: 24px;
+  line-height: 1.6;
+}
+
+.btn {
+  background: linear-gradient(90deg, #7b5bff, #4dd0ff);
+  border: none;
+  padding: 12px 30px;
+  border-radius: 30px;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 0 20px rgba(120, 100, 255, 0.6);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 0 30px rgba(120, 100, 255, 0.9);
+}
+
+.btn:active {
+  transform: scale(0.97);
+}

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Space Blaster</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="game-container">
+    <canvas id="gameCanvas"></canvas>
+
+    <!-- HUD -->
+    <div class="hud">
+      <div class="hud-box">
+        <span class="label">SCORE</span>
+        <span id="score">0</span>
+      </div>
+      <div class="hud-box">
+        <span class="label">LIVES</span>
+        <span id="lives">❤️❤️❤️</span>
+      </div>
+      <div class="hud-box">
+        <span class="label">LEVEL</span>
+        <span id="level">1</span>
+      </div>
+    </div>
+
+    <!-- Start Screen -->
+    <div class="overlay" id="startScreen">
+      <div class="glass-panel">
+        <h1>🚀 SPACE BLASTER</h1>
+        <p>Arrow Keys / A D to Move &nbsp;•&nbsp; Space to Shoot</p>
+        <button class="btn" id="startBtn">Start Game</button>
+      </div>
+    </div>
+
+    <!-- Game Over Screen -->
+    <div class="overlay hidden" id="gameOverScreen">
+      <div class="glass-panel">
+        <h1>💥 GAME OVER</h1>
+        <p>Final Score: <span id="finalScore">0</span></p>
+        <button class="btn" id="restartBtn">Play Again</button>
+      </div>
+    </div>
+  </div>
+
+<script src="app.js"></script>
+</body>
+</html>
